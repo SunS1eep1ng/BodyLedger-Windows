@@ -1,0 +1,86 @@
+.ledger-sync {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ledger-sync p {
+  margin: 4px 0;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.ledger-sync .sync-buttons,
+.ledger-sync .sync-tip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.ledger-sync .sync-tip {
+  color: #26755a;
+}
+.ledger-sync .sync-receipt {
+  display: grid;
+  gap: 5px;
+  border-radius: 14px;
+  background: #f4f7f1;
+  padding: 14px;
+  min-width: 0;
+}
+.ledger-sync .sync-invite img {
+  display: block;
+  max-width: 100%;
+  margin: 8px auto;
+}
+.ledger-sync .sync-invite code {
+  user-select: all;
+}
+.ledger-sync summary {
+  cursor: pointer;
+  color: #22594c;
+  padding: 8px 0;
+}
+.ledger-sync details {
+  min-width: 0;
+}
+.ledger-sync pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+.ledger-sync .sync-error {
+  color: #993d23;
+}
+.ledger-sync input {
+  min-width: 0;
+  width: 100%;
+}
+.ledger-sync .local-relay-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.ledger-sync .relay-switch {
+  border: 0;
+  padding: 3px;
+  border-radius: 20px;
+  width: 46px;
+  flex-shrink: 0;
+  height: 26px;
+  cursor: pointer;
+  background: #8a9992;
+}
+.ledger-sync .relay-switch span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+}
+.ledger-sync .relay-switch[aria-checked='true'] {
+  background: #26755a;
+}
+.ledger-sync .relay-switch[aria-checked='true'] span {
+  transform: translateX(20px);
+}

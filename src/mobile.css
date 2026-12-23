@@ -1,0 +1,809 @@
+/* Tauri reports Android independently of viewport width, including landscape. */
+.shell.mobile {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile .page {
+  max-width: 740px;
+  padding: 16px clamp(10px, 3.5vw, 24px) 24px;
+}
+.mobile .page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 0;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mobile .page-heading {
+  overflow-wrap: anywhere;
+}
+.mobile .page-head h1 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+.mobile .page-heading p {
+  font-size: 12px;
+}
+.mobile .head-links,
+.mobile .local-photo-actions,
+.mobile .quick-log {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mobile .head-links .text-btn {
+  padding-inline: 6px;
+}
+.mobile .avatar {
+  margin-left: 2px;
+  width: 42px;
+  height: 42px;
+}
+.mobile .page-actions {
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+.mobile .page-actions:empty {
+  display: none;
+}
+.mobile .date-bar {
+  flex: 1;
+  justify-content: space-between;
+  padding: 1px 4px;
+}
+.mobile .date-picker {
+  justify-content: center;
+  flex: 1;
+  padding: 0;
+  min-height: 42px;
+  font-size: clamp(12px, 3.5vw, 14px);
+}
+.mobile .date-picker input {
+  height: 100%;
+  padding: 0;
+}
+.mobile .btn,
+.mobile .btn.compact,
+.mobile .text-btn {
+  min-height: 42px;
+  padding-inline: 12px;
+}
+.mobile .text-btn {
+  padding-inline: 7px;
+}
+.mobile .icon-btn,
+.mobile .bl-icon {
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+}
+.mobile .icon-btn svg,
+.mobile .bl-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.mobile .phone-bar {
+  grid-row: 3;
+  background: #fffffc;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 16px #17382a08;
+  border-top: 1px solid var(--line);
+}
+.mobile .quick-log {
+  margin: 0 auto;
+  max-width: 740px;
+  padding: 10px 14px 4px;
+}
+.mobile .quick-log .btn {
+  flex: 1;
+  padding: 0 5px;
+  gap: 5px;
+  min-height: 45px;
+}
+.mobile .quick-log .speak {
+  flex: 1.6;
+  background: var(--light);
+  color: #1e6a48;
+  border-color: #dcecdc;
+}
+.mobile .phone-bar nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 740px;
+  margin: 0 auto;
+}
+.mobile .phone-bar nav button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: var(--muted);
+  padding: 8px 0;
+  font-size: 12px;
+}
+.mobile .phone-bar nav button[aria-current] {
+  color: var(--green);
+  font-weight: 650;
+}
+.mobile .phone-bar nav button[aria-current] svg {
+  stroke-width: 2.5;
+}
+.mobile .toast {
+  grid-row: 2;
+  position: static;
+  transform: none;
+  margin: 6px auto;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 6px 12px;
+  gap: 8px;
+  max-height: 34vh;
+  overflow: auto;
+}
+.mobile .toast button {
+  min-height: 40px;
+  min-width: 36px;
+  flex: none;
+}
+.mobile .toast button svg {
+  margin: auto;
+}
+
+/* One daily summary, then a foldable weekly budget and separate food lines. */
+.mobile .home {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+.mobile .panel {
+  border-radius: 18px;
+}
+.mobile .nutrition {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  min-height: auto;
+  align-items: center;
+  padding: 16px 0;
+}
+.mobile .energy {
+  gap: 6px;
+  min-width: 0;
+}
+.mobile .energy-ring {
+  width: 88%;
+  max-width: 144px;
+}
+.mobile .energy-ring > div {
+  font-size: 12px;
+}
+.mobile .energy-ring strong {
+  font-size: clamp(20px, 6.4vw, 30px);
+}
+.mobile .energy-text {
+  font-size: 11.5px;
+  padding-inline: 6px;
+  text-align: center;
+}
+.mobile .macros {
+  padding: 0 14px 0 5px;
+  gap: 12px;
+}
+.mobile .macro > div:not(.progress) {
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.mobile .macro b {
+  gap: 4px;
+  font-size: 13px;
+}
+.mobile .macro b::before {
+  width: 6px;
+  height: 6px;
+}
+.mobile .macro span,
+.mobile .macro small {
+  font-size: 11px;
+}
+.mobile .macro strong {
+  font-size: 14px;
+}
+.mobile .macro .progress {
+  height: 5px;
+  margin: 3px 0;
+}
+.mobile .week-panel {
+  min-height: 0;
+  padding: 0 15px;
+  border-radius: 15px;
+}
+.mobile .week-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  font-size: 14px;
+}
+.mobile .week-toggle span {
+  color: #d6edc5;
+  margin-left: auto;
+}
+.mobile .week-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.mobile .week-panel:has([aria-expanded='true']) {
+  padding-bottom: 15px;
+}
+.mobile .week-panel > .between h2 {
+  display: none;
+}
+.mobile .week-panel .week-lead {
+  margin-top: 3px;
+}
+.mobile .week-grid button {
+  flex: 1;
+}
+.mobile .week-grid span {
+  width: 30px;
+  height: 30px;
+}
+.mobile .journal,
+.mobile .state,
+.mobile .library {
+  padding: 12px 14px;
+}
+.mobile h2 {
+  font-size: 17px;
+}
+.mobile .first-meal {
+  min-height: auto;
+  padding: 12px 0 16px;
+}
+.mobile .first-meal img {
+  max-width: 126px;
+}
+.mobile .first-meal h3 {
+  font-size: 16px;
+}
+.mobile .first-meal p {
+  margin-bottom: 10px;
+}
+.mobile .meal-detail summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 17px;
+  gap: 4px 8px;
+  padding: 12px 0;
+}
+.mobile .meal-time {
+  display: flex;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mobile .meal-detail summary > svg {
+  grid-column: 3;
+  grid-row: 1;
+  margin-top: 2px;
+}
+.mobile .meal-detail .meal-brief,
+.mobile .meal-detail .meal-food {
+  display: contents;
+}
+.mobile .meal-food > :first-child {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.mobile .meal-portion {
+  grid-column: 1;
+  grid-row: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mobile .meal-energy {
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+.mobile .meal-detail .macro-numbers {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  gap: 4px 12px;
+}
+.mobile .macro-numbers small {
+  font-size: 12px;
+  gap: 4px;
+}
+.mobile .meal-more {
+  padding: 5px 10px;
+}
+.mobile .row-actions {
+  justify-content: space-between;
+  gap: 3px;
+}
+.mobile .history-jump {
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.mobile .copy-recent {
+  gap: 8px;
+}
+
+/* Food library. Keep value labels visible even when the header scrolls away. */
+.mobile .scan-label {
+  width: 100%;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+.mobile .food-filter {
+  gap: 8px;
+}
+.mobile .food-search {
+  min-width: 0;
+  flex-basis: 100%;
+  max-width: none;
+}
+.mobile .filter-tabs {
+  width: 100%;
+  gap: 1px;
+}
+.mobile .filter-tabs button {
+  flex: auto;
+  padding: 0 1px;
+  min-height: 40px;
+}
+.mobile .food-table {
+  margin-top: 6px;
+}
+.mobile .food-row.head {
+  display: none;
+}
+.mobile .food-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 12px 0;
+  gap: 7px 4px;
+}
+.mobile .food-row > .icon-btn {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: end;
+}
+.mobile .food-id {
+  grid-column: 1 / 4;
+  grid-row: 1;
+}
+.mobile .food-id b {
+  font-size: 15px;
+}
+.mobile .food-row > span {
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mobile .food-row > span small {
+  font-size: 11px;
+}
+.mobile .food-row > span small:first-child {
+  display: block;
+  font-size: 12px;
+}
+.mobile .food-row .tools {
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+.mobile .tools .positive {
+  width: 58px;
+  margin-left: auto;
+}
+.mobile .paging {
+  flex-direction: column-reverse;
+}
+
+/* Compact full-height meal editor. Search and quantity entry share one draft. */
+.mobile .dialog {
+  max-height: 96vh;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);
+  max-width: 100vw;
+  border-radius: 18px;
+}
+.mobile .dialog.wide {
+  width: min(100vw, 720px);
+  max-height: 100vh;
+  height: 100vh;
+  max-height: 100dvh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  border-radius: 0;
+}
+.mobile .dialog-title,
+.mobile .dialog-actions {
+  padding: 10px 15px;
+  gap: 8px;
+}
+.mobile .dialog-title h2 {
+  font-size: 18px;
+}
+.mobile .dialog-actions {
+  flex-wrap: wrap;
+}
+.mobile .dialog-actions .btn {
+  flex: 1;
+  min-height: 45px;
+}
+.mobile .dialog-actions .duplicate-meal,
+.mobile .dialog-actions .footnote {
+  flex-basis: 100%;
+}
+.mobile .dialog-body {
+  padding: 16px;
+}
+.mobile .form-grid {
+  gap: 12px;
+}
+.mobile .form-grid .field:has(.inline) {
+  grid-column: 1 / -1;
+}
+.mobile .input-wrap:has(small) input {
+  padding-right: 41px;
+}
+.mobile .input-wrap small {
+  right: 8px;
+}
+.mobile .meal-steps {
+  display: flex;
+  background: #f1f5ed;
+  padding: 4px;
+  margin: 8px 15px;
+  border-radius: 12px;
+}
+.mobile .meal-steps button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.mobile .meal-steps [aria-pressed='true'] {
+  background: #fff;
+  color: var(--green);
+  font-weight: 650;
+  box-shadow: 0 1px 4px #25443815;
+}
+.mobile .meal-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.mobile .meal-layout.selecting .basket,
+.mobile .meal-layout.weighing .chooser {
+  display: none;
+}
+.mobile .chooser,
+.mobile .basket {
+  padding: 4px 15px 12px;
+  width: 100%;
+  border-right: 0;
+  background: white;
+}
+.mobile .chooser .food-search {
+  background: #f7f9f6;
+}
+.mobile .food-list {
+  padding: 0;
+}
+.mobile .pick-food {
+  padding-block: 14px;
+}
+.mobile .basket {
+  display: block;
+  overflow: auto;
+}
+.mobile .basket-content {
+  overflow: visible;
+  padding: 0;
+}
+.mobile .basket-top {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.mobile .basket-item {
+  grid-template-columns: minmax(0, 1fr) minmax(78px, 30%) 42px;
+}
+.mobile .basket-item > div {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.mobile .basket-item > .icon-btn {
+  grid-column: 3;
+  grid-row: 1;
+}
+.mobile .basket-item input.basket-qty {
+  font-size: 16px;
+  font-weight: 600;
+}
+.mobile .basket-line {
+  padding-block: 7px 12px;
+}
+.mobile .item-info {
+  margin-top: 9px;
+}
+.mobile .trial-table {
+  padding: 10px;
+  font-size: 12px;
+}
+.mobile .trial-table > div {
+  gap: 3px;
+  grid-template-columns: minmax(50px, 1.15fr) minmax(0, 1.18fr) repeat(3, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+.mobile .trial-table > div:first-child small {
+  display: block;
+  line-height: 1.2;
+  font-size: 11px;
+}
+.mobile .trial-table > div:nth-child(2) {
+  margin-top: 6px;
+}
+
+/* Measurement, activity, charts, account and data management. */
+.mobile .bl-sheet,
+.mobile .set-sheet,
+.mobile .set-dialog,
+.mobile .question,
+.mobile .set-plan {
+  padding: 14px;
+}
+.mobile .bl-body .bl-stack,
+.mobile .bl-settings,
+.mobile .set-sheet,
+.mobile .set-dialog {
+  gap: 14px;
+}
+.mobile .bl-nav,
+.mobile .bl-trends .bl-nav,
+.mobile .bl-trends .bl-switch,
+.mobile .bl-settings nav {
+  width: 100%;
+  gap: 3px;
+}
+.mobile .bl-nav {
+  margin-bottom: 10px;
+}
+.mobile .bl-body .bl-nav button,
+.mobile .bl-trends .bl-switch button,
+.mobile .bl-settings nav button {
+  padding: 9px 4px;
+  min-height: 40px;
+  font-size: 13.5px;
+  justify-content: center;
+  flex: auto;
+}
+.mobile .bl-trends .bl-switch button {
+  font-size: 13px;
+}
+.mobile .bl-activity,
+.mobile .bl-compare,
+.mobile .bl-split,
+.mobile .bl-upload {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mobile .bl-time,
+.mobile .bl-morning,
+.mobile .bl-check {
+  flex-wrap: wrap;
+}
+.mobile .bl-three {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mobile .bl-three > label:first-child,
+.mobile .weight-hint {
+  grid-column: 1 / -1;
+}
+.mobile .weight-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.mobile .weight-hint b {
+  color: var(--green);
+}
+.mobile .bl-split > form > .bl-actions {
+  position: sticky;
+  bottom: 0;
+  padding-block: 8px;
+  background: white;
+  border-top: 1px solid var(--line);
+}
+.mobile .bl-split > form > .bl-actions .btn {
+  flex: 1;
+}
+.mobile .bl-rating {
+  gap: 5px;
+}
+.mobile .bl-rating span {
+  flex: 1;
+}
+.mobile .bl-rating button {
+  width: clamp(32px, 9.8vw, 42px);
+  height: clamp(32px, 9.8vw, 42px);
+}
+.mobile .bl-stack .bl-metrics,
+.mobile .bl-stack .bl-period {
+  flex-wrap: wrap;
+  width: 100%;
+}
+.mobile .bl-trends .bl-metrics select,
+.mobile .bl-period input[type='date'] {
+  flex: 1 1 115px;
+  min-width: 0;
+}
+.mobile .bl-summary {
+  gap: 14px;
+}
+.mobile .bl-summary strong {
+  font-size: 21px;
+}
+.mobile .bl-log :is(th, td) {
+  padding: 10px 8px;
+}
+.mobile :is(.bl-log, .set-history) :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: #f6f8f4;
+}
+.mobile .bl-settings nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mobile .set-dialog {
+  overflow: auto;
+  flex-shrink: 1;
+}
+.mobile .set-budget,
+.mobile .set-fields.set-basic,
+.mobile .set-fields.set-three {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mobile .set-actions {
+  gap: 7px;
+}
+.mobile .set-report {
+  padding: 10px;
+}
+.mobile .set-path {
+  margin-block: 8px;
+  font-size: 12px;
+}
+.mobile .manage-sections .set-actions label {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.mobile .rem-days {
+  gap: 4px;
+}
+.mobile .rem-days button {
+  padding-inline: 2px;
+}
+.mobile .rem-channel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mobile .rem-line {
+  gap: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+.mobile .rem-line time {
+  font-size: 21px;
+  grid-column: 1 / -1;
+}
+.mobile .question {
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.mobile .question-icon {
+  padding: 7px;
+}
+.mobile .question-buttons {
+  gap: 4px;
+}
+@media (max-width: 375px) {
+  .mobile .head-links {
+    gap: 1px;
+  }
+  .mobile .macro > div,
+  .mobile .meal-detail .macro-numbers {
+    gap: 4px 7px;
+  }
+  .mobile .macro small,
+  .mobile .macro-numbers small {
+    font-size: 11px;
+  }
+  .mobile .macro-numbers small::before {
+    display: none;
+  }
+  .mobile .macro-numbers small {
+    gap: 3px;
+  }
+  .mobile .library-title {
+    gap: 4px;
+  }
+  .mobile .library-title .btn {
+    padding-inline: 8px;
+  }
+  .mobile .form-grid,
+  .mobile .set-fields.set-three {
+    gap: 10px;
+  }
+  .mobile .bl-body .bl-nav button,
+  .mobile .bl-settings nav button {
+    font-size: 12.5px;
+    padding-inline: 2px;
+  }
+  .mobile .bl-body .bl-trends .bl-nav button {
+    padding-inline: 2px;
+  }
+  .mobile .date-picker svg {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  .mobile .dialog-title,
+  .mobile .dialog-actions {
+    padding-block: 5px;
+  }
+  .mobile .dialog.wide .dialog-title p {
+    display: none;
+  }
+  .mobile .dialog.wide .dialog-title:has(+ .meal-steps) {
+    position: absolute;
+    top: env(safe-area-inset-top);
+    right: env(safe-area-inset-right);
+    padding: 4px;
+    border-bottom: none;
+  }
+  .mobile .dialog.wide .dialog-title:has(+ .meal-steps) h2 {
+    display: none;
+  }
+  .mobile .dialog.wide .dialog-title + .meal-steps {
+    margin-right: 50px;
+  }
+  .mobile .chooser .food-filter {
+    padding-bottom: 3px;
+    gap: 3px;
+  }
+  .mobile .meal-steps {
+    margin-block: 3px;
+  }
+  .mobile .meal-steps button {
+    padding-block: 5px;
+  }
+  .mobile .chooser .btn.dashed {
+    margin-top: 4px;
+    min-height: 36px;
+  }
+  .mobile .phone-bar nav button {
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mobile .quick-log {
+    padding-block: 5px;
+  }
+}

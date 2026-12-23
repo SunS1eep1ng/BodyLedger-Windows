@@ -1,0 +1,57 @@
+[package]
+name = "bodyledger"
+version = "0.5.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SunS1eep1ng/BodyLedger-Windows"
+publish = false
+default-run = "bodyledger"
+
+[lib]
+name = "bodyledger"
+crate-type = ["cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+ring = "0.17"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "json"] }
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+tauri-plugin-dialog = "2"
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
+dirs = "6"
+chrono = { version = "0.4", features = ["serde"] }
+serde = {version="1",features= ["derive"] }
+serde_json = "1"
+regex = "1"
+uuid = {version="1",features= ["v4"] }
+sha2 = "0.10"
+base64 = "0.22"
+image = { version="0.25",default-features=false,features= ["jpeg", "png", "webp"] }
+csv = "1"
+rmcp = { version="3.16",features= ["server", "transport-io", "macros"] }
+tokio = {version="1",features= ["rt-multi-thread", "macros", "io-std"] }
+schemars = "1"
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version="0.61",features= ["Win32_Security_Cryptography", "Win32_Foundation"] }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-notification = "2"
+notify-rust = "4"
+webview2-com = {version="0.39",optional=true}
+windows = {version="0.62",optional=true,features= ["Win32_System_Com", "Win32_UI_Shell", "Win32_Foundation", "Win32_Storage_FileSystem"] }
+tauri-plugin-single-instance = "2"
+
+[features]
+ui-qa = ["dep:webview2-com", "dep:windows"]
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true
+opt-level = 2
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"

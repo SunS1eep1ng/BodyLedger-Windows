@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "本机窗口、确认与文件选择框",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

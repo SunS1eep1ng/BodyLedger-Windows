@@ -1,0 +1,307 @@
+.ba-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: min(73dvh, 740px);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ba-shell :is(input:not([type='range']), textarea, select) {
+  box-sizing: border-box;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+}
+.ba-shell :is(select, input[type='password'], textarea) {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+.ba-shell :is(select, input[type='password']) {
+  min-height: 43px;
+}
+.ba-shell small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ba-top,
+.ba-actions,
+.ba-food > div,
+.ba-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.ba-top {
+  padding: 7px 21px;
+  border-bottom: 1px solid var(--line);
+}
+.ba-top small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 63%;
+}
+.ba-feed,
+.ba-options {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 18px;
+  background: var(--bg);
+  overscroll-behavior: contain;
+}
+.ba-options,
+.ba-card,
+.ba-intro,
+.ba-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ba-options {
+  background: white;
+}
+.ba-options p,
+.ba-card p,
+.ba-intro p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ba-options .field {
+  flex-shrink: 0;
+}
+.ba-feed > * + * {
+  margin-top: 12px;
+}
+.ba-intro {
+  align-items: flex-start;
+  padding: 8px;
+}
+.ba-intro b {
+  font-size: 19px;
+}
+.ba-intro .btn {
+  text-align: left;
+  white-space: normal;
+}
+.ba-msg {
+  width: fit-content;
+  max-width: 92%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: white;
+}
+.ba-msg.ba-user {
+  background: #dbefdf;
+  margin-left: auto;
+  border-radius: 16px 16px 4px 16px;
+}
+.ba-card {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.ba-facts {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+.ba-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ba-facts dt {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.ba-facts dd {
+  margin: 0;
+  text-align: right;
+}
+.ba-food {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.ba-food > div {
+  gap: 5px;
+}
+.ba-food .macro-numbers,
+.ba-total .macro-numbers {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ba-food .macro-numbers small,
+.ba-total .macro-numbers small {
+  font-size: 12px;
+}
+.ba-total {
+  padding: 8px 0;
+}
+.ba-food > div:nth-child(2) > b {
+  color: var(--green);
+}
+.ba-data summary {
+  cursor: pointer;
+  color: var(--green);
+  font-size: 13px;
+}
+.ba-data pre,
+.ba-review {
+  white-space: pre-wrap;
+  font-size: 12px;
+  overflow: auto;
+  max-height: 260px;
+}
+.ba-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.ba-grid .field {
+  min-width: 0;
+}
+.ba-grid .field > span {
+  overflow-wrap: anywhere;
+}
+.ba-stage {
+  color: var(--green);
+  font-size: 13px;
+}
+.ba-compose {
+  background: #fff;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.ba-compose textarea {
+  display: block;
+  resize: none;
+  width: 100%;
+  margin-bottom: 6px;
+}
+.ba-actions {
+  justify-content: flex-end;
+  gap: 6px;
+}
+.ba-compose .ba-actions > :first-child {
+  margin-left: 0;
+}
+.ba-compose .ba-actions > :last-child {
+  margin-left: auto;
+}
+.ba-error {
+  max-height: 20dvh;
+  overflow: auto;
+  background: #fff2e9;
+  color: #943c22;
+  font-size: 13px;
+  padding: 9px 18px;
+  overflow-wrap: anywhere;
+}
+.ba-photos {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+}
+.ba-photos > div {
+  text-align: center;
+}
+.ba-photos .icon-btn {
+  display: inline-flex;
+}
+.ba-photos img {
+  display: block;
+  width: 100%;
+  height: 114px;
+  object-fit: contain;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.ba-editor {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px;
+}
+.ba-editor img {
+  display: block;
+  max-height: 240px;
+  max-width: 100%;
+  margin: auto;
+}
+.ba-editor label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.ba-editor input {
+  flex: 1;
+  accent-color: var(--green);
+}
+@media (max-width: 620px) {
+  .ba-shell {
+    height: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  .dialog:has(.ba-shell) {
+    height: 94dvh;
+    max-height: 94dvh;
+  }
+  .ba-feed,
+  .ba-options,
+  .ba-compose,
+  .ba-top {
+    padding: 10px 12px;
+  }
+  .ba-card {
+    padding: 12px;
+  }
+  .ba-shell .btn {
+    padding: 8px 10px;
+    min-height: 42px;
+  }
+  .ba-shell .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .ba-compose .btn {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .ba-compose small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 540px) {
+  .mobile .dialog:has(.ba-shell) {
+    height: 96dvh;
+  }
+  .ba-shell {
+    flex: 1;
+  }
+  .ba-compose,
+  .ba-top {
+    padding: 4px 10px;
+  }
+  .ba-compose textarea {
+    height: 40px;
+    margin: 0;
+  }
+  .ba-compose .ba-actions {
+    margin-top: 3px;
+  }
+  .ba-top .text-btn {
+    min-height: 32px;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "bodyledger",
+  "version": "0.5.0",
+  "description": "饮食、体成分与日常状态的离线桌面账本",
+  "scripts": {
+    "test": "tsc --noEmit && cargo test --manifest-path src-tauri/Cargo.toml && cargo build --manifest-path src-tauri/Cargo.toml --bin bodyledger-mcp && npm run test:agent",
+    "test:agent": "node tests/mcp-smoke.mjs && node tests/agent-cli.mjs && node tests/management.mjs && node tests/agent-parity.mjs && node tests/tool-coverage.mjs",
+    "test:assistant": "node tests/assistant.mjs",
+    "test:mobile": "node tests/mobile-ui.mjs && node tests/mobile-ui.mjs --assistant",
+    "desktop": "tauri dev",
+    "package": "tauri build --bundles nsis",
+    "test:ui": "powershell -NoProfile -File tests/desktop.ps1",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri"
+  },
+  "license": "MIT",
+  "repository": "github:SunS1eep1ng/BodyLedger-Windows",
+  "bugs": "https://github.com/SunS1eep1ng/BodyLedger-Windows/issues",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "echarts": "^6.1.0",
+    "jsqr": "1.4.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

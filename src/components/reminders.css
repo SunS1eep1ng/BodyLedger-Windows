@@ -1,0 +1,160 @@
+.rem-form,
+.rem-instructions[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 14px;
+}
+.rem-days,
+.rem-channel {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.rem-days button,
+.rem-channel button {
+  border-radius: 12px;
+  background: #f6f8f3;
+  color: #556c5e;
+  padding: 11px;
+  border: 1px solid transparent;
+}
+.rem-days button[aria-pressed='true'],
+.rem-channel button[aria-pressed='true'] {
+  background: var(--light);
+  color: var(--green);
+  border-color: #85b798;
+}
+.rem-channel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rem-channel button,
+.rem-intro,
+.rem-line,
+.question,
+.rem-instructions summary,
+.rem-templates,
+.question-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rem-channel button {
+  text-align: left;
+  align-items: start;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 15px;
+}
+.rem-channel svg {
+  margin-top: 2px;
+}
+.rem-channel small,
+.rem-line small {
+  display: block;
+  margin-top: 4px;
+}
+.rem-line {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 9px;
+}
+.rem-line time {
+  font-size: 25px;
+  font-weight: 620;
+  width: 94px;
+}
+.rem-line > span {
+  flex: 1;
+}
+.rem-switch {
+  position: relative;
+  width: 43px;
+  height: 25px;
+  border-radius: 20px;
+  background: #bdc8be;
+  margin-left: 7px;
+}
+.rem-switch i {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  display: block;
+  height: 17px;
+  width: 17px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+.rem-switch[aria-checked='true'] {
+  background: var(--green);
+}
+.rem-switch[aria-checked='true'] i {
+  transform: translateX(16px);
+}
+.rem-intro {
+  background: #f6f7f0;
+  border-radius: 14px;
+  padding: 20px;
+  color: var(--green);
+}
+.rem-templates,
+.question-buttons {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rem-instructions summary {
+  font-weight: 600;
+  color: var(--green);
+  cursor: pointer;
+}
+.rem-instructions[open] summary {
+  margin-bottom: 12px;
+}
+.rem-instructions blockquote {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.rem-instructions button {
+  margin-bottom: 14px;
+}
+.question {
+  background: #fff3dc;
+  border: 1px solid #f4e6cb;
+  border-radius: 17px;
+  padding: 17px 21px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+.question-icon {
+  background: #fffcf5;
+  padding: 11px;
+  color: #b06e2b;
+  border-radius: 14px;
+}
+.question-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.question small {
+  color: #8d602f;
+}
+.question h3 {
+  margin: 3px 0;
+}
+.question p {
+  white-space: pre-line;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  max-width: 80ch;
+  margin: 4px 0;
+}
+.question-buttons {
+  margin-top: 11px;
+}

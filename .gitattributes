@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.ps1 text eol=crlf
+THIRD_PARTY_NOTICES.txt linguist-generated=true
+src-tauri/data/foods.json linguist-generated=true
